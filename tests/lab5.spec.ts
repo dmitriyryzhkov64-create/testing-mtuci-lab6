@@ -47,7 +47,7 @@ test.describe('ЛР № 5 · Вариант 20 · Сквозные сценар�
   }) => {
     await page.goto('/');
     await expect(
-      page.getByRole('heading', { name: 'Добро пожаловать', level: 2 }),
+      page.getByRole('heading', { name: 'Учебная ошибка', level: 2 }),
     ).toBeVisible();
     await expect(page.getByLabel('ФИО', { exact: true })).toHaveValue('');
     await expect(page.getByLabel('Группа', { exact: true })).toHaveValue('');
