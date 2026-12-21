@@ -1,0 +1,19 @@
+{
+  "name": "testing-lab5",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ЛР № 5: автоматизация пользовательских сценариев учебного магазина МТУСИ (вариант 20)",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

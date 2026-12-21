@@ -1,0 +1,47 @@
+name: Playwright
+on: push
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm ci
+      - name: Вывести версии Node.js, npm и Playwright
+        run: |
+          node --version
+          npm --version
+          npx playwright --version
+      - name: Собрать список тестов
+        run: npx playwright test --project=chromium --list > tests-list.txt
+        env:
+          STUDENT_NAME: ${{ secrets.STUDENT_NAME }}
+          STUDENT_GROUP: ${{ secrets.STUDENT_GROUP }}
+      - run: cat tests-list.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tests-list
+          path: tests-list.txt
+          retention-days: 7
+
+  e2e:
+    needs: collect
+    runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
+    concurrency:
+      group: store
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm ci
+      - run: npx playwright test --project=chromium --reporter=list
+        env:
+          STUDENT_NAME: ${{ secrets.STUDENT_NAME }}
+          STUDENT_GROUP: ${{ secrets.STUDENT_GROUP }}

@@ -1,0 +1,14 @@
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+junit.xml
+tests-list.txt
+.env
+.env.*
+*.token
+storage-state*.json
+auth-state*.json
+playwright/.auth/
+.npm-cache/
+.cache/
